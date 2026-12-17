@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priti Pawar Portfolio</title>
+
+<style>
+
+/* ================= ROOT =================##0f0f72 */
+:root{
+--bg:linear-gradient(135deg,#1a1a5b,#000428,#1f1c2c);
+--text:#ffffff;
+--card:rgba(255,255,255,0.08);
+--accent:#00ffea;
+--shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+body.light{
+--bg:#f4f6f9;
+--text:#222;
+--card:rgba(0,0,0,0.05);
+--accent:#4df2fb;
+--shadow:0 10px 30px rgba(60, 59, 59, 0.1);
+}
+
+.stars{
+    width: 100%;
+    height: 100%;
+    background: url("https://www.transparenttextures.com/patterns/stardust.png");
+    position: fixed;
+    animation: moveStars 100s linear infinite;
+    z-index: -1;
+    
+}
+@keyframes moveStars{
+    from{background-position: 0 0;}
+    to{background-position: 10000px 5000px;
+    }
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+scroll-behavior:smooth;
+transition:0.3s ease;
+cursor:none; /* hide default cursor */
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+}
+
+/* ================= CUSTOM CURSOR ================= */
+.cursor{
+width:15px;
+height:15px;
+border-radius:50%;
+background:var(--accent);
+position:fixed;
+pointer-events:none;
+transform:translate(-50%,-50%);
+z-index:2000;
+box-shadow:0 0 15px var(--accent);
+}
+
+.cursor-follower{
+width:35px;
+height:35px;
+border:2px solid var(--accent);
+border-radius:50%;
+position:fixed;
+pointer-events:none;
+transform:translate(-50%,-50%);
+z-index:1999;
+transition:0.1s ease;
+}
+
+/* ================= NAV ================= */
+nav{
+position:fixed;
+width:100%;
+padding:20px 10%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,0.6);
+backdrop-filter:blur(10px);
+z-index:1000;
+}
+
+nav h2{
+color:var(--accent);
+}
+
+nav ul{
+display:flex;
+list-style:none;
+}
+
+nav ul li{
+margin-left:25px;
+}
+
+nav ul li a{
+text-decoration:none;
+color:var(--text);
+}
+
+/* ================= SECTION ================= */
+section{
+min-height:100vh;
+padding:120px 10%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+opacity:0;
+transform:translateY(60px);
+transition:1s ease;
+}
+
+section.active{
+opacity:1;
+transform:translateY(0);
+}
+/*=============Education============*/
+#education h2{
+    margin-bottom: 40px;
+    text-align: center;
+}
+.edu-container{
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.edu-card{
+    flex: 1 1 250px;
+    padding: 25px;
+    border-radius: 20px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+.edu-card::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--accent);
+}
+.edu-card:hover{
+    transform: translateY(-10px);
+}
+
+/* ================= HERO ================= */
+#home{
+text-align:center;
+}
+
+#home h1{
+font-size:48px;
+}
+
+#home span{
+color:var(--accent);
+}
+
+/* ================= CARDS ================= */
+.card-container{
+display:flex;
+gap:25px;
+flex-wrap:wrap;
+}
+
+.card{
+flex:1 1 250px;
+padding:25px;
+border-radius:20px;
+background:var(--card);
+box-shadow:var(--shadow);
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+
+html{
+    scroll-behavior: smooth;
+}
+#certifications{
+    padding: 100px 20px;
+    text-align: center;
+}
+.cert-box{
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.card{
+    padding: 10px;
+    background: black;
+     width: 220px;
+     text-align: center;
+    border-radius: 10px;
+    transition:0.3s;
+}
+.card img{
+    width: 100%;
+    border-radius: 8px;
+}
+.card p{
+    color: white;
+    margin-top: 8px;
+}
+.card:hover{
+    transform: scale(1.05);
+}
+
+/* ================= RESUME SECTION ================= */
+.resume-box{
+background:var(--card);
+padding:40px;
+border-radius:20px;
+text-align:center;
+box-shadow:var(--shadow);
+}
+
+.resume-btn{
+display:inline-block;
+margin-top:20px;
+padding:14px 30px;
+background:var(--accent);
+color:#000;
+font-weight:600;
+border-radius:30px;
+text-decoration:none;
+box-shadow:0 0 20px var(--accent);
+}
+
+.resume-btn:hover{
+transform:scale(1.05);
+box-shadow:0 0 35px var(--accent);
+}
+
+/* ================= FOOTER ================= */
+footer{
+text-align:center;
+padding:20px;
+background:rgba(0,0,0,0.6);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+nav ul{
+display:none;
+}
+}
+
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+<div class="stars"></div>
+    <header>
+<nav>
+<h2>Priti Bibhishan Pawar</h2>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#education">Education</a></li>
+<li><a href="#certificates">Certificates</a></li>
+<li><a href="#resume">Resume</a></li>
+<li><a href="#contact">Contact</a></li>
+
+</ul>
+</nav>
+    </header>
+
+<section id="home">
+<h1>Hello, I'm <span>Priti Pawar</span></h1>
+<p>MCA Student & Web Developer</p>
+</section>
+
+<section id="about">
+<h2>About Me👈</h2><br><br>
+<p> <i>Motivated and detail-oriented MCA student with a strong foundation in programming,web Development,
+    and problem-solving. Passionate about learning new technologies and building
+    innovative software solutions.<br>
+     A quick learner with good communication skills and the ability to work
+    effectively both independently and in a team.<br>
+    I build modern, elegant and high-performance web applications with beautiful UI design.
+    I am using different tools to develop the most responsive websites using Figma tool.
+   </i> </p>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<div class="card-container">
+<div class="card">
+<h3>Online Quiz System in PHP</h3>
+</div>
+<div class="card">
+<h3>Grocery Shop in ASP.NET</h3>
+</div>
+<div class="card">
+<h3>Travel Guide Website </h3>
+</div>
+<div class="card">
+<h3>Food Website Using Laravel</h3>
+</div>
+</div>
+</section>
+<section id="education">
+    <h2>📚Education📚</h2>
+    <div class="edu-container">
+        <div class="edu-card">
+            <h3>MCA </h3>
+            <p>MIT College 2024-2026</p>
+            <p>First Year - CGPA - 8.50</p>
+             <p>Second Year - CGPA - 8.90</p>
+            <p>Specialization:Web Development </p>
+        </div>
+        <div class="edu-card">
+            <h3>Bachelor's Degree</h3>
+            <p>Graduation Year:2021-2024</p>
+            <p>College of computer science information technology Latur</p>
+            <p>Bsc Software Engineering</p>
+            <p>CGPA-9.53</p>
+        </div>
+        <div class="edu-card">
+            <h3>HSC(12th)</h3>
+            <p>Passing Year-2020</p>
+            <p>Sant Bhagwanbaba jr college Nagar</p>
+            <p>Science Stream</p>
+            <p>Percentage-78%</p>
+        </div>
+        <div class="edu-card">
+            <h3>SSC(10th) </h3>
+            <p>Passing Year-2018</p>
+            <p>Shri Keshavraj Vidyalay Latur</p>
+            <p>Percentage-65.80%</p>
+           
+        </div>
+    </div>
+</section>
+   
+<section id="certificates" >
+    <h2 >🏆My Certifications🏆</h2>
+    
+        <div class="cert-box">
+            <div class="card">
+                <img src="images\Selection certificate.png" alt="Java Certificate">
+               <p> Intershala Campus Ambassador Internship</p>
+            </div>
+            <div class="card">
+                <img src="images\oracle.jpg" alt="oracle Certificate">
+               <p> Oracle AI Database </p>
+            </div>
+            <div class="card">
+                <img src="images\Cisco.png" alt="Cisco Certificate">
+               <p> Cisco Certification</p>
+            </div>
+            
+            <div class="card">
+                <img src="images\b72fcac7-7919-4970-b2b4-035d4cf0fd1f.png" alt="skillsoft Certificate">
+               <p> SkillSoft Microsoft 365</p>
+            </div>  
+
+       </div>
+        </section>
+
+<section id="resume">
+<div class="resume-box">
+<h2>📜Download My Resume</h2>
+<p>Click below to download my professional resume.</p>
+<a href="priti.pdf" download class="resume-btn">Download Resume</a>
+
+</div>
+</section>
+
+<section id="contact">
+<h2>📞Contact</h2>
+<p>Email📩: pritibp28@gmail.com</p>
+<p>Phone:7385690974
+<p>Address:Chh.Sambhajinagar</p>
+</section>
+
+<footer>
+© 2026 Priti Pawar  | Personal Portfolio Website
+</footer>
+
+<script>
+
+/* ================= SCROLL REVEAL ================= */
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll",()=>{
+sections.forEach(sec=>{
+const top = sec.getBoundingClientRect().top;
+if(top < window.innerHeight - 100){
+sec.classList.add("active");
+}
+});
+});
+
+/* ================= CURSOR ================= */
+const cursor = document.querySelector(".cursor");
+const follower = document.querySelector(".cursor-follower");
+
+document.addEventListener("mousemove",(e)=>{
+cursor.style.left = e.clientX+"px";
+cursor.style.top = e.clientY+"px";
+
+follower.style.left = e.clientX+"px";
+follower.style.top = e.clientY+"px";
+});
+
+</script>
+
+</body>
+</html>
